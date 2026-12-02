@@ -1,6 +1,6 @@
 /* HG LES ABC — fonctionnement hors connexion.
    Changez VERSION à chaque mise en ligne d'une nouvelle version de index.html. */
-const VERSION = 'hgabc-6.0.1';
+const VERSION = 'hgabc-6.1.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
                './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
       try {
-        const res = await Promise.race([fetch(req), new Promise((_, rej) => setTimeout(() => rej('lent'), 4000))]);
+        const res = await Promise.race([fetch(req, {cache: 'no-store'}), new Promise((_, rej) => setTimeout(() => rej('lent'), 4000))]);
         if (res && res.ok) cache.put('./index.html', res.clone());
         return res;
       } catch (_) {
