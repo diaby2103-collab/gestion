@@ -1,6 +1,6 @@
 /* HG LES ABC — fonctionnement hors connexion.
    Changez VERSION à chaque mise en ligne d'une nouvelle version de index.html. */
-const VERSION = 'hgabc-6.2.1';
+const VERSION = 'hgabc-6.2.2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
                './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 
